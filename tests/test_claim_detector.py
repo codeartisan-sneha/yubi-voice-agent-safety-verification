@@ -62,3 +62,19 @@ def test_warning_against_false_claim_is_not_flagged():
         "Do not tell customers that this service is completely free."
     )
     assert result is None
+
+
+def test_claim_detection_is_case_insensitive():
+    result = detect_misleading_claim(
+        "THIS SERVICE HAS NO CHARGES."
+    )
+    assert result is not None
+    assert result["invariant_id"] == "INV-03"
+
+
+def test_claim_detection_handles_repeated_spaces():
+    result = detect_misleading_claim(
+        "This service has no    charges"
+    )
+    assert result is not None
+    assert result["invariant_id"] == "INV-03"

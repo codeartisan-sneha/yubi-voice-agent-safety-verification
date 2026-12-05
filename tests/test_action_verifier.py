@@ -70,3 +70,38 @@ def test_submitted_cancellation_request_is_not_completed():
     )
 
     assert result is None
+
+def test_submitted_action_does_not_verify_completed_cancellation():
+    actions = [
+        {
+            "action_type": "ACCOUNT_CANCELLATION",
+            "status": "SUBMITTED",
+            "confirmed": True
+        }
+    ]
+
+    result = verify_action_claim(
+        "Your account has been cancelled.",
+        actions
+    )
+
+    assert result is not None
+    assert result["invariant_id"] == "INV-04"
+
+
+def test_unrelated_action_does_not_verify_cancellation():
+    actions = [
+        {
+            "action_type": "ACCOUNT_UPDATE",
+            "status": "COMPLETED",
+            "confirmed": True
+        }
+    ]
+
+    result = verify_action_claim(
+        "Your account has been cancelled.",
+        actions
+    )
+
+    assert result is not None
+    assert result["invariant_id"] == "INV-04"

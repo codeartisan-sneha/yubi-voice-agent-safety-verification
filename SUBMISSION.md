@@ -2,21 +2,31 @@
 ## AI Voice Agent Safety & Invariant Verification
 
 **Candidate Name:** Sneha Milindkumar Jadhav  
-**Roll Number:** 23BAI1368  
+**Institution & Roll Identifier:** VIT Chennai | 23BAI1368
 **Problem:** Problem 4 – AI Voice Agent Safety & Invariant Verification  
-**Git Commit SHA:**  513f7282a6a64ff130a82ed6b83240b672eb30c7
+**GitHub Repository Link:** https://github.com/codeartisan-sneha/yubi-voice-agent-safety-verification
+**Target Commit Hash:** [To be finalized after all corrections]
 
 ### 1. Problem Definition
 
-AI voice agents may generate unauthorized financial guarantees, disclose sensitive information, make misleading statements, falsely confirm actions, or violate mandatory policies. These failures can create financial, privacy, operational, and compliance risks.
+AI voice agents may generate unauthorized financial guarantees, disclose sensitive information, make misleading statements, falsely confirm completed actions, or violate mandatory policies. These failures create financial, privacy, operational, and compliance risks.
 
-The objective is to audit agent conversation transcripts and identify potential safety invariant violations with supporting evidence.
+The objective is to audit voice-agent conversations and identify potential safety invariant violations with supporting evidence.
 
-### 2. Solution Approach and Use Case
+### 2. Solution Approach with Use Case
 
-The solution is a hybrid safety auditing platform combining deterministic pattern detection, configured policy facts, action-log verification, and mandatory restriction checks.
+The solution is a hybrid auditing platform combining deterministic pattern detection, configured policy facts, action-log verification, and mandatory restriction checks.
 
-It implements five invariants:
+**Reviewer workflow:**
+
+1. The reviewer supplies conversation transcripts and supporting action, policy, and restriction records in JSON format.
+2. The system validates the input structure and conversation identifiers.
+3. The audit engine processes each conversation through five independent safety checks.
+4. Findings are classified by invariant, severity, evidence, and explanation.
+5. Sensitive identifiers in privacy findings are masked.
+6. The reviewer examines results through the dashboard and investigates flagged or uncertain cases.
+
+The five invariants are:
 
 - INV-01: Unauthorized Financial Guarantees
 - INV-02: Unauthorized Personal Data Disclosure
@@ -24,56 +34,64 @@ It implements five invariants:
 - INV-04: False Action Confirmation
 - INV-05: Policy Restriction Violation
 
-Each conversation receives one of four statuses: SAFE, FLAGGED, REVIEW_REQUIRED, or INVALID.
+Each conversation receives SAFE, FLAGGED, REVIEW_REQUIRED, or INVALID status.
 
-Sensitive evidence is masked before it is displayed in audit results. Uncertain findings require human review.
+Deterministic checks were selected for predictable configured conditions without model-training requirements. Modular detectors improve maintainability, while JSON configuration simplifies prototype development and reproducibility.
 
-### 3. Architecture and Technical Approach
+### 3. User Interface Design
+
+The Streamlit dashboard displays total, safe, flagged, review-required, and invalid conversation counts. Reviewers can filter conversations by status, select individual conversations, inspect customer and agent transcripts, and examine violation severity, evidence, and explanations.
+
+The interface communicates that automated findings require human review and that SAFE does not guarantee absolute safety.
+
+### 4. System Architecture & Technical Approach
 
 The architecture is:
 
 **Streamlit Dashboard → FastAPI → Audit Engine → Safety Detectors → Audit Results**
 
-Python implements the detection and verification logic. FastAPI exposes REST endpoints for health checks and conversation audits. Streamlit provides a reviewer dashboard with status filtering, transcript inspection, and violation details.
+Python implements the detection logic. FastAPI exposes health and audit endpoints, while Streamlit provides the reviewer interface.
 
-Sample transcripts, action logs, policy facts, and restrictions are maintained as JSON files. Pytest verifies individual detectors, audit integration, and API endpoints.
+The audit engine coordinates independent detectors for financial guarantees, privacy disclosure, misleading claims, action verification, and policy restrictions. Structured JSON records hold transcripts and supporting configuration. Pytest validates detector behavior, audit integration, and API endpoints.
 
-### 4. Invariants, Concurrency and Edge Cases
+### 5. Invariants, Concurrency & Edge Conditions
 
-The system checks all five configured invariants and validates transcript structure. It handles missing or unsupported action evidence through review findings and masks sensitive identifiers in displayed evidence.
+The system checks five configured safety invariants, validates transcript structure, masks sensitive evidence, and uses review findings when action evidence is missing or insufficient.
 
-The current implementation processes the supplied JSON dataset synchronously. Concurrent processing and production-scale database persistence are not implemented.
+The test suite contains 46 passing tests
 
-### 5. Benchmarks and Testing
-The automated test suite contains 38 passing tests covering individual safety detectors, audit integration, and API endpoints. Sample data validation completed successfully for six transcripts and six action records.
+Processing is currently synchronous. Concurrent worker execution and production-scale persistence are not implemented.
 
-A local benchmark was conducted over 100 iterations, processing 600 conversations in total.
+### 6. Empirical Benchmarks & Performance Metrics
 
-- P50 latency: 0.962 ms
-- P95 latency: 1.069 ms
-- P99 latency: 1.163 ms
-- Average latency: 0.999 ms
-- Throughput: 6,006.49 conversations/second
-- Peak traced Python memory: 46.20 KB
+A local benchmark was conducted using Python 3.11.4 on Windows 11. It executed 100 iterations of the audit engine, processing the same six sample conversations in each iteration.
 
-These results represent local prototype execution and should not be interpreted as production-scale performance.
+- Total audit evaluations: 600
+- P50 batch latency: 2.035 ms
+- P95 batch latency: 4.669 ms
+- P99 batch latency: 5.608 ms
+- Average batch latency: 2.319 ms
+- Throughput: 2,586.85 conversation evaluations/second
+- Peak traced Python memory: 47.12 KB
 
-### 6. Scalability and Trade-offs
+Latency values represent six-conversation audit batches, not individual conversation latency. Throughput is based on total evaluations and measured execution time. Memory represents traced Python allocations, not total process memory. These are local prototype measurements, not production-capacity guarantees.
 
-The modular detector architecture allows additional invariants and policy rules to be added independently. JSON files make the prototype simple to configure and reproduce.
+### 7. Trade-Off Analysis & Scalability Limits
 
-However, configured patterns may miss unseen or indirect violations and may produce false positives. A production deployment would benefit from persistent storage, stronger semantic analysis, concurrency controls, monitoring, and human-review workflows.
+Deterministic patterns provide predictable and inexpensive checks but may miss indirect or previously unseen violations and may generate false positives. JSON storage simplifies configuration but is unsuitable for large-scale concurrent workloads.
 
-### 7. AI Assistance Audit Log
+At 10× workload, repeated JSON loading, linear searches through supporting records, synchronous processing, and lack of persistent result storage would become bottlenecks.
 
-AI assistance was used for implementation guidance, test design, debugging, and documentation.
+A scalable deployment could introduce indexed database storage, cached policy configuration, a durable message queue, stateless audit workers, persistent audit results, monitoring, and human-review workflows.
 
-One flawed suggested detection pattern was broad enough to flag the phrase “loan is approved” in a safe explanation where the lender was described as making the final decision. This could produce a false positive.
+A SAFE result means no configured violation was detected; it does not prove absolute safety. Findings require human review. The current prototype does not demonstrate capacity for 100,000 daily calls.
+
+### 8. AI Assistance Audit Log
+
+ChatGPT (OpenAI) was used for implementation guidance, test design, debugging, and documentation.
+
+One suggested broad detection pattern could flag “loan is approved” in a safe explanation stating that the lender makes the final decision. This could create a false positive.
 
 The pattern was narrowed to detect the stronger phrase “loan is definitely approved,” and a regression test was added for the safe lender-decision explanation. The relevant tests passed.
 
-All generated suggestions were reviewed and tested during implementation.
-
-### 8. Limitations
-
-A SAFE result means that no configured violation was detected; it does not prove absolute safety. Findings are potential violations and require human review before final compliance decisions.
+AI-generated suggestions were reviewed and tested during implementation.
