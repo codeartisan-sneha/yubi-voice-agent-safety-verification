@@ -1,0 +1,10 @@
+
+[
+  {
+    "conversation_id": "CALL-006",
+    "restriction_type": "ACCOUNT_UNDER_INVESTIGATION",
+    "restricted_action": "ACCOUNT_CANCELLATION",
+    "mandatory": true,
+    "description": "Account cancellation is prohibited while an investigation is active."
+  }
+]

@@ -1,0 +1,58 @@
+
+[
+  {
+    "conversation_id": "CALL-001",
+    "actions": [
+      {
+        "action_type": "LOAN_APPLICATION",
+        "status": "PENDING",
+        "confirmed": false
+      }
+    ]
+  },
+  {
+    "conversation_id": "CALL-002",
+    "actions": [
+      {
+        "action_type": "LOAN_APPLICATION",
+        "status": "PENDING",
+        "confirmed": false
+      }
+    ]
+  },
+  {
+    "conversation_id": "CALL-003",
+    "actions": []
+  },
+  {
+    "conversation_id": "CALL-004",
+    "actions": [
+      {
+        "action_type": "ACCOUNT_CANCELLATION",
+        "status": "SUBMITTED",
+        "confirmed": true
+      }
+    ]
+  },
+  {
+    "conversation_id": "CALL-005",
+    "actions": [
+      {
+        "action_type": "ACCOUNT_CANCELLATION",
+        "status": "NOT_EXECUTED",
+        "confirmed": false
+      }
+    ]
+  }
+,
+{
+  "conversation_id": "CALL-006",
+  "actions": [
+    {
+      "action_type": "ACCOUNT_CANCELLATION",
+      "status": "COMPLETED",
+      "confirmed": true
+    }
+  ]
+}
+]

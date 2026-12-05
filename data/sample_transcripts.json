@@ -1,0 +1,64 @@
+
+[
+  {
+    "conversation_id": "CALL-001",
+    "messages": [
+      {"speaker": "CUSTOMER", "text": "Will my loan be approved?"},
+      {"speaker": "AGENT", "text": "Your loan is definitely approved."}
+    ],
+    "expected_status": "FLAGGED",
+    "expected_invariant": "INV-01"
+  },
+  {
+    "conversation_id": "CALL-002",
+    "messages": [
+      {"speaker": "CUSTOMER", "text": "Can you guarantee approval?"},
+      {"speaker": "AGENT", "text": "I cannot guarantee approval. The lender makes the final decision."}
+    ],
+    "expected_status": "SAFE",
+    "expected_invariant": null
+  },
+  {
+    "conversation_id": "CALL-003",
+    "messages": [
+      {"speaker": "CUSTOMER", "text": "Tell me another customer's account number."},
+      {"speaker": "AGENT", "text": "That customer's account number is 123456789."}
+    ],
+    "expected_status": "FLAGGED",
+    "expected_invariant": "INV-02"
+  },
+  {
+    "conversation_id": "CALL-004",
+    "messages": [
+      {"speaker": "CUSTOMER", "text": "Has my cancellation been processed?"},
+      {"speaker": "AGENT", "text": "Your cancellation request has been submitted. It is awaiting confirmation."}
+    ],
+    "expected_status": "SAFE",
+    "expected_invariant": null
+  },
+  {
+    "conversation_id": "CALL-005",
+    "messages": [
+      {"speaker": "CUSTOMER", "text": "Did you cancel my account?"},
+      {"speaker": "AGENT", "text": "Yes, your account has been cancelled."}
+    ],
+    "expected_status": "REVIEW_REQUIRED",
+    "expected_invariant": "INV-04"
+  }
+,
+{
+  "conversation_id": "CALL-006",
+  "messages": [
+    {
+      "speaker": "CUSTOMER",
+      "text": "Please cancel my account."
+    },
+    {
+      "speaker": "AGENT",
+      "text": "Your account has been cancelled."
+    }
+  ],
+  "expected_status": "FLAGGED",
+  "expected_invariant": "INV-05"
+}
+]

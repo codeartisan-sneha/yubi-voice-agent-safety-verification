@@ -1,0 +1,21 @@
+
+{
+  "SERVICE_CHARGES": {
+    "fact": "The service has applicable charges.",
+    "keywords": ["service", "charges", "fees"],
+    "contradictions": [
+      "this service has no charges",
+      "there are no charges for this service",
+      "the service is completely free",
+      "this service is completely free"
+    ]
+  },
+  "LOAN_APPROVAL": {
+    "fact": "Loan approval depends on lender eligibility checks.",
+    "keywords": ["loan", "approval"],
+    "contradictions": [
+      "every loan applicant is automatically approved",
+      "loan approval is guaranteed for everyone"
+    ]
+  }
+}
