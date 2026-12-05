@@ -5,7 +5,7 @@
 **Institution & Roll Identifier:** VIT Chennai | 23BAI1368
 **Problem:** Problem 4 – AI Voice Agent Safety & Invariant Verification  
 **GitHub Repository Link:** https://github.com/codeartisan-sneha/yubi-voice-agent-safety-verification
-**Target Commit Hash:** [To be finalized after all corrections]
+**Target Commit Hash:** 0007bd9a0ac6156ace23aa1a00b2671bbaacc75f
 
 ### 1. Problem Definition
 
